@@ -74,9 +74,16 @@ def move():
     if (game_over):
         return
     
-    if (snake.x < 0 or snake.x >= WINDOW_WIDTH or snake.y < 0 or snake.y >= WINDOW_HEIGHT):
-        game_over = True
-        return
+    # Wrap around to the other side when hitting edges
+    if (snake.x < 0):
+        snake.x = WINDOW_WIDTH - TILE_SIZE
+    elif (snake.x >= WINDOW_WIDTH):
+        snake.x = 0
+    
+    if (snake.y < 0):
+        snake.y = WINDOW_HEIGHT - TILE_SIZE
+    elif (snake.y >= WINDOW_HEIGHT):
+        snake.y = 0
     
     for tile in snake_body:
         if (snake.x == tile.x and snake.y == tile.y):
